@@ -1,0 +1,37 @@
+<h2>Reactive form</h2>
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <label>First Name</label>
+    <br>
+    <input type="text" formControlName="firstName"/>
+    <div *ngIf="form.get('firstName')?.touched && form.get('firstName')?.invalid">
+        <small style="color: red;">First Name is required.</small>
+    </div>
+    <br/>
+    <label>Last Name</label>
+    <br>
+    <input type="text" formControlName="lastName"/> 
+    <div *ngIf="form.get('lastName')?.touched && form.get('lastName')?.invalid">
+       <small style="color: red;">Last Name is required.</small>
+    </div>
+    <br/>
+    <label>Email</label>
+    <br>
+    <input type="email" formControlName="email"/>
+    <div *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+        <small style="color: red;">A valid email is required.</small>
+    </div>
+    <br/>
+    <label>Mobile</label>
+    <br>
+    <input type="text" formControlName="mobile"/>
+    <div *ngIf="form.get('mobile')?.touched && form.get('mobile')?.invalid">
+        <small style="color: red;">Mobile number is required.</small>
+    </div>
+    <br>
+    <br>
+
+    
+    <button type="submit">Submit</button> 
+    &nbsp;
+    <button type="reset">Reset</button>
+</form>

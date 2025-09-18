@@ -1,0 +1,35 @@
+<h2>Template driven form</h2>
+<form #f="ngForm" (ngSubmit)="onSubmit(f)">
+    <label>First Name</label>
+    <br>
+    <input type="text" name="firstName" ngModel required minlength="3" />
+    <div *ngIf= "f.submitted && f.controls['firstName']?.invalid" style="color: red;">
+        <small>First Name is required and should be at least 3 characters long.</small>
+    </div>
+    <br>
+    <label>Last Name</label>
+    <br>
+    <input type="text" name="lastName" ngModel required minlength="3" />
+    <div *ngIf= "f.submitted && f.controls['lastName']?.invalid" style="color: red;">
+        <small>Last Name is required and should be at least 3 characters long.</small>
+    </div>
+    <br>
+    <label>Email</label>
+    <br>
+    <input type="email" name="email" ngModel required email />
+    <div *ngIf= "f.submitted && f.controls['email']?.invalid" style="color: red;">
+        <small>valid Email is required.</small> 
+    </div>
+    <br>
+    <label>Mobile</label>
+    <br>
+    <input type="text" name="mobile" ngModel required pattern="^[0-9]{10}$" />
+    <div *ngIf= "f.submitted && f.controls['mobile']?.invalid" style="color: red;">
+       <small>Mobile is required and should be a 10-digit number.</small> 
+    </div>
+    <br>
+    <br>  
+    <button type="submit">Submit</button>
+    &nbsp;
+    <button type="reset">Reset</button>
+</form>
